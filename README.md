@@ -1,12 +1,12 @@
-# ♟️ Chess Analyzer with LLM Insights & Discord Summaries
+# ♟️ Chess Analyzer with LLM Coaching & Discord Summaries
 
-A personal chess analysis system that pulls your Chess.com games, analyzes them with Stockfish, aggregates performance trends, and delivers natural-language coaching insights via an LLM to Discord.
+A personal chess analysis pipeline that pulls Chess.com games, analyzes them with Stockfish, aggregates performance trends, and generates natural-language coaching insights via an LLM, delivered directly to Discord.
 
-This project demonstrates **data ingestion**, **engine-based analysis**, **LLM reasoning**, and **automation-ready architecture**.
+This project demonstrates **engine-based analysis**, **structured analytics**, **LLM reasoning**, and **automation-ready design**.
 
 ---
 
-## 🚀 Features
+## ✨ Key Capabilities
 
 ### Game Ingestion
 - Fetches recent **rapid games** from the Chess.com public API
@@ -14,19 +14,19 @@ This project demonstrates **data ingestion**, **engine-based analysis**, **LLM r
 
 ### Engine Analysis
 - Uses **Stockfish** for move-by-move evaluation
-- Identifies:
+- Detects:
   - evaluation swings
   - blunders, mistakes, inaccuracies
   - game loss points
 
-### Aggregated Insights
+### Aggregated Analytics
 - Average evaluation drop by move number
-- Opening performance analysis
-- Top blunder motifs across games
+- Opening performance comparison
+- Top blunder motifs across recent games
 
 ### LLM Coaching Layer
 - Feeds structured analytics into an LLM
-- Produces human-readable insights such as:
+- Produces concise coaching insights:
   - why certain openings underperform
   - common causes of evaluation loss
   - targeted training recommendations
@@ -37,38 +37,37 @@ This project demonstrates **data ingestion**, **engine-based analysis**, **LLM r
 
 ---
 
-## 📁 Project Structure
+## 🗂️ Project Layout
 
+```
 chess_analyzer/
-├── aggregate.py # Aggregate analytics across games
-├── analysis.py # Evaluation annotation & loss detection
-├── build_full_eco.py # Build ECO/opening reference data
-├── config.py # Central configuration
-├── engine.py # Stockfish integration
-├── fetch_games.py # Chess.com API client
-├── parse_games.py # PGN parsing & metadata extraction
-├── motifs.py # Blunder motif classification
-├── opening_detector.py # Resolve opening names from ECO
+├── aggregate.py
+├── analysis.py
+├── build_full_eco.py
+├── config.py
+├── engine.py
+├── fetch_games.py
+├── parse_games.py
+├── motifs.py
+├── opening_detector.py
 │
 ├── llm/
-│ ├── client.py # OpenAI client wrapper
-│ └── build_prompt.py # Prompt construction
+│   ├── client.py
+│   └── build_prompt.py
 │
 ├── discord/
-│ └── send_discord.py # Discord webhook sender
+│   └── send_discord.py
 │
 ├── resources/
-│ ├── eco_openings.json # ECO → opening mapping
-│ └── *.tsv # Opening reference data
+│   ├── eco_openings.json
+│   └── *.tsv
 │
-├── run_init.py # Full analysis pipeline
-├── send_summary.py # Discord aggregate summary
-├── send_llm_insight.py # LLM coaching insight
-├── test_stockfish.py # Stockfish sanity test
+├── run_init.py
+├── send_summary.py
+├── send_llm_insight.py
+├── test_stockfish.py
 └── README.md
-
-yaml
-Copy code
+```
 
 ---
 
@@ -83,81 +82,95 @@ Copy code
 ### Python Dependencies
 ```bash
 pip install requests python-chess python-dotenv openai
-🔐 Environment Variables
-Create a .env file in the project root:
+```
 
-env
-Copy code
+---
+
+## 🔐 Environment Configuration
+
+Create a `.env` file in the project root:
+
+```env
 CHESS_USERNAME=your_chesscom_username
 OPENAI_API_KEY=sk-...
 DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
-STOCKFISH_PATH=/path/to/stockfish
-.env is intentionally ignored by Git.
+STOCKFISH_PATH=/absolute/path/to/stockfish
+```
 
-▶️ Usage
-1️⃣ Run the Full Analysis Pipeline
-Fetch games, analyze with Stockfish, and compute aggregates:
+> The `.env` file is intentionally excluded from version control.
 
-bash
-Copy code
+---
+
+## ▶️ Running the Project
+
+### 1️⃣ Analyze Games & Build Aggregates
+Fetch games, run Stockfish analysis, and compute summary statistics:
+
+```bash
 python run_init.py
-2️⃣ Send Aggregate Summary to Discord
-bash
-Copy code
+```
+
+---
+
+### 2️⃣ Send Aggregate Summary to Discord
+Posts opening performance, blunder motifs, and evaluation trends:
+
+```bash
 python send_summary.py
-3️⃣ Generate LLM Coaching Insight
-bash
-Copy code
+```
+
+---
+
+### 3️⃣ Generate LLM Coaching Insight
+Produces a natural-language coaching breakdown based on your data:
+
+```bash
 python send_llm_insight.py
-This posts a natural-language coaching breakdown to Discord based on your aggregated data.
+```
 
-💬 Example Output
-Opening Performance
+---
 
-Petrov Defense — stable, low evaluation loss
+## 🧠 Example Output
 
-Vienna Game — higher volatility, early drops
+**Opening Performance**
+- Petrov Defense — stable, low evaluation loss
+- Vienna Game — higher volatility, early eval drops
 
-Top Blunder Motifs
+**Top Blunder Motifs**
+- Tactical oversights
+- Time trouble
+- Opening mistakes
 
-Tactical oversights
+**LLM Insight**
+> “Your Vienna games tend to enter sharp middlegames early, where time pressure and calculation errors amplify evaluation loss…”
 
-Time trouble
+---
 
-Opening mistakes
+## 🧩 Design Principles
 
-LLM Insight
+- Deterministic analysis first, LLM interpretation second
+- LLMs are used for **explanation**, not calculation
+- Cost-aware model usage (nano → larger models later)
+- Clear separation between analysis, aggregation, and delivery layers
 
-“Your Vienna games tend to enter sharp middlegames early, where time pressure and calculation errors amplify evaluation loss…”
+---
 
-🧠 Design Philosophy
-Deterministic analysis first, LLM interpretation second
+## 🛣️ Roadmap
 
-LLMs are used for explanation, not calculation
+Planned next steps:
 
-Cost-controlled model selection (nano → larger models later)
+- Weekly automated summaries (AWS EventBridge + Lambda)
+- Opening-specific coaching insights
+- Per-game LLM explanations
+- Long-term trend tracking
+- Optional AWS Bedrock integration
 
-Clear separation between data, analysis, and delivery layers
+---
 
-🗺️ Roadmap
-Planned upgrades:
+## 👤 Author
 
-Weekly automated summaries via AWS EventBridge + Lambda
+Built by **n1ops** as a hands-on project exploring:
 
-Opening-specific coaching insights
-
-Per-game LLM explanations
-
-Historical trend tracking
-
-Optional AWS Bedrock integration
-
-👤 Author
-Built by n1ops as a learning project focused on:
-
-applied LLM systems
-
-cloud-ready architecture
-
-personal performance analytics
-
+- applied LLM systems
+- engine-driven analytics
+- automation-ready architecture
