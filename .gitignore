@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+
+# Generated output ONLY
+data/
+data/**/*.json
+
+# Local binaries
+stockfish/
+*.exe
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
